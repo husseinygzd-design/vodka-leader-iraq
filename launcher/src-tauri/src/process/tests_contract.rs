@@ -55,6 +55,9 @@ fn shared() -> Env {
         ("LARP_RT", "hardware"),
         ("LARP_ULTRAWIDE", "0"),
         ("LARP_XESS_PATH", "@/xess"),
+        ("VODKA_BATCH_DETILE", "1"),
+        ("VODKA_LOW_RAM", "1"),
+        ("VODKA_SCOPED_BARRIERS", "1"),
     ]);
     env
 }

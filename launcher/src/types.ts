@@ -69,6 +69,8 @@ export interface LaunchOptions {
   dstorageCacheGb: number | null
   useMfgUnlocker: boolean
   mfgUnlocker: string
+  lowRamMode: boolean
+  scopedBarriers: boolean
 }
 
 export interface Theme {

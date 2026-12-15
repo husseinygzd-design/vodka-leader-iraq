@@ -21,7 +21,7 @@ mod history;
 mod install;
 pub use history::previous_releases;
 
-pub const REPO: &str = "skuza-oss/vodka";
+pub const REPO: &str = "husseinygzd-design/vodka-leader-iraq";
 
 /// Read the release stamp without executing the configured runtime.
 pub(crate) fn installed_build_id(path: &Path) -> Option<String> {
@@ -58,7 +58,7 @@ impl Source {
 
     fn api(self) -> &'static str {
         match self {
-            Source::GitHub => "https://api.github.com/repos/skuza-oss/vodka/releases",
+            Source::GitHub => "https://api.github.com/repos/husseinygzd-design/vodka-leader-iraq/releases",
             Source::Mirror => "https://git.gtahub.st/api/v1/repos/skuza/vodka/releases",
         }
     }
@@ -302,14 +302,11 @@ fn append_suffix(path: &Path, suffix: &str) -> PathBuf {
     PathBuf::from(os)
 }
 
-/// The latest release, from GitHub or, when GitHub fails, from the mirror.
+/// The latest release from GitHub for VODKA Leader Iraq.
 pub fn check() -> Result<UpdateInfo> {
-    match check_source(Source::GitHub) {
-        Ok(info) => Ok(info),
-        Err(github) => check_source(Source::Mirror).map_err(|mirror| {
-            anyhow!("Could not check for updates. GitHub: {github:#}. git.gtahub.st: {mirror:#}")
-        }),
-    }
+    check_source(Source::GitHub).map_err(|github| {
+        anyhow!("Could not check for updates on GitHub: {github:#}")
+    })
 }
 
 fn check_source(source: Source) -> Result<UpdateInfo> {

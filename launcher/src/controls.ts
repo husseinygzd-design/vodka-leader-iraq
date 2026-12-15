@@ -243,6 +243,18 @@ export const launchFields: LaunchFieldMeta[] = [
     control: 'toggle',
   },
   {
+    key: 'lowRamMode',
+    label: 'Low-RAM & Stability Guard',
+    description: 'Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.',
+    control: 'toggle',
+  },
+  {
+    key: 'scopedBarriers',
+    label: 'Scoped Barriers & Batched Detile',
+    description: 'Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.',
+    control: 'toggle',
+  },
+  {
     key: 'subrenderWorkers',
     label: 'Rendering threads',
     description: 'CPU threads used for rendering. Choose 5 to 8.',
@@ -514,6 +526,8 @@ export const gameTabPathKeys: (keyof Paths)[] = ['gameDir', 'larpExe', 'dataDir'
 
 /** Advanced tuning fields moved cleanly out of everyday tabs. */
 export const advancedEngineFields: string[] = [
+  'lowRamMode',
+  'scopedBarriers',
   'dlssPreset',
   'dlssInt8',
   'upscaler_sharpener',

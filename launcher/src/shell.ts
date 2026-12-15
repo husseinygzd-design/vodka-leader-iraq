@@ -1,6 +1,6 @@
 import { requiredSetupFailure, syncRunnerControls } from './runner-settings'
 import { actionbar, requestPlayAfterFocus, updateActionbar, updateTopbarLiveChip } from './actionbar'
-import { applyGraphicsPreset } from './graphics-presets'
+import { applyGraphicsPreset, applyLeaderIraqPreset } from './graphics-presets'
 import { setPlayWhenDone } from './preparation'
 import { checkForUpdates, dismissUpdate, drawUpdateUi, guardRepeat, showPreviousVersions, showUpdate, updateLocksClose, updateMenu } from './updates'
 import { icons, pathsReady } from './controls'
@@ -537,6 +537,9 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
     case 'graphics-preset':
       applyGraphicsPreset(triggerBtn?.dataset.profile ?? '')
       break
+    case 'apply-leader-preset':
+      applyLeaderIraqPreset()
+      break
     case 'apply-best-preset':
       applyBestPreset()
       break
@@ -673,9 +676,9 @@ function mountShell(): void {
 
       <div class="shell">
         <aside class="rail" aria-label="${tx('Launcher navigation')}">
-          <div class="wordmark" data-tauri-drag-region aria-label="VODKA ${tx('by skuza')}">
+          <div class="wordmark" data-tauri-drag-region aria-label="VODKA ${tx('Leader Iraq')}">
             <span class="wordmark-name" data-tauri-drag-region>VODKA</span>
-            <span class="wordmark-by" data-tauri-drag-region>${tx('by skuza')}</span>
+            <span class="wordmark-by" data-tauri-drag-region>${tx('Leader Iraq')}</span>
           </div>
           <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${tx('Primary views')}">
             ${Object.entries(pages).map(
@@ -697,9 +700,9 @@ function mountShell(): void {
                 <span class="rail-link-icon">${icons.fluxer}</span>
                 <span class="rail-link-text"><strong>${tx('Join Fluxer')}</strong><small>${tx('VODKA community')}</small></span>
               </button>
-              <button type="button" class="rail-link kofi" data-action="open-link" data-link="kofi" title="${tx('Support VODKA on Ko-fi')}">
-                <span class="rail-link-icon">${icons.kofi}</span>
-                <span class="rail-link-text"><strong>${tx('Support VODKA')}</strong><small>${tx('Buy me a Ko-fi')}</small></span>
+              <button type="button" class="rail-link kofi" data-action="open-link" data-link="github" title="${tx('VODKA Leader Iraq on GitHub')}">
+                <span class="rail-link-icon">${icons.spark}</span>
+                <span class="rail-link-text"><strong>${tx('Leader Iraq')}</strong><small>${tx('GitHub repository')}</small></span>
               </button>
             </div>
             ${updateMenu()}

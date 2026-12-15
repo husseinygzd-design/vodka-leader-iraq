@@ -88,7 +88,8 @@ fn empty_config_has_the_windows_wire_defaults() {
             "weatherFix": false, "gpuCrashDiagnostics": false,
             "dsInput": "auto", "dsTriggers": true, "dsTriggerStrength": "strong",
             "dsLightbar": "dynamic", "dsHaptics": true, "dstorageCacheGb": null,
-            "useMfgUnlocker": true, "mfgUnlocker": ""
+            "useMfgUnlocker": true, "mfgUnlocker": "",
+            "lowRamMode": true, "scopedBarriers": true
         }
     });
     assert_eq!(to_value(Config::default()).unwrap(), defaults);

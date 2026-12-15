@@ -1345,5 +1345,17 @@ export default {
   "You're up to date": "En son sürümü kullanıyorsunuz",
   "Your settings, saves and shader cache are kept.": "Ayarlarınız, oyun kayıtlarınız ve shader önbelleği korunur.",
   "{0} {1} + {0} FG 2×": "{0} {1} + {0} 2× kare oluşturma",
-  "{0} · {1} video memory": "{0} · Ekran kartı belleği: {1}"
+  "{0} · {1} video memory": "{0} · Ekran kartı belleği: {1}",
+  "Leader Iraq": "Leader Iraq",
+  "VODKA Leader Iraq": "VODKA Leader Iraq",
+  "VODKA Leader Iraq on GitHub": "GitHub üzerinde VODKA Leader Iraq",
+  "GitHub repository": "GitHub deposu",
+  "Low-RAM & Stability Guard": "Düşük RAM ve Kararlılık Koruması",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "8–16 GB RAM sistemlerde bellek sıçramalarını azaltır, boşta önbellekleri temizler ve derleme iş parçacıklarını sınırlar.",
+  "Scoped Barriers & Batched Detile": "Kapsamlı Bariyerler ve Toplu Detile",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "Daha yüksek FPS için tam GPU duraklamalarını azaltır ve doku çözümlemeyi toplu işler.",
+  "Leader Iraq Max-FPS & Low-RAM": "Leader Iraq Maks-FPS ve Düşük RAM",
+  "Leader Iraq Optimizer": "Leader Iraq Optimize Edici",
+  "Apply Leader Iraq Preset": "Leader Iraq Profilini Uygula",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "8–16 GB RAM ve 4–8 GB VRAM kartlarda yerel FPS değerini artırır ve bellek yetersizliği çökmelerini önler."
 } satisfies Record<string, string>

@@ -1585,5 +1585,17 @@ export default {
   "You're up to date": "Vous avez la dernière version",
   "Your settings, saves and shader cache are kept.": "Vos paramètres, vos sauvegardes et le cache de shaders seront conservés.",
   "{0} {1} + {0} FG 2×": "{0} {1} + génération d’images {0} 2×",
-  "{0} · {1} video memory": "{0} · {1} de mémoire vidéo"
+  "{0} · {1} video memory": "{0} · {1} de mémoire vidéo",
+  "Leader Iraq": "Leader Iraq",
+  "VODKA Leader Iraq": "VODKA Leader Iraq",
+  "VODKA Leader Iraq on GitHub": "VODKA Leader Iraq sur GitHub",
+  "GitHub repository": "Dépôt GitHub",
+  "Low-RAM & Stability Guard": "Protection faible RAM et stabilité",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "Réduit les pics mémoire, purge les caches inactifs et limite les threads sur les PC de 8 à 16 Go de RAM.",
+  "Scoped Barriers & Batched Detile": "Barrières ciblées et détiling groupé",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "Réduit les blocages GPU complets et regroupe le détiling des textures pour plus de FPS.",
+  "Leader Iraq Max-FPS & Low-RAM": "Leader Iraq Max-FPS & Faible RAM",
+  "Leader Iraq Optimizer": "Optimiseur Leader Iraq",
+  "Apply Leader Iraq Preset": "Appliquer le profil Leader Iraq",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "Maximise les FPS natifs et évite les plantages mémoire sur les PC avec 8–16 Go de RAM et GPU 4–8 Go VRAM."
 } satisfies Record<string, string>

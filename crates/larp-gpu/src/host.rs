@@ -650,11 +650,41 @@ pub(crate) fn available_commit_headroom() -> Option<u64> {
     ok.then_some(m.ullAvailPageFile)
 }
 
+/// Total installed physical RAM on the host in GiB (rounded down).
+pub(crate) fn total_physical_ram_gib() -> Option<u64> {
+    use windows_sys::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    // SAFETY: plain data the call fills in.
+    let mut m: MEMORYSTATUSEX = unsafe { std::mem::zeroed() };
+    m.dwLength = std::mem::size_of::<MEMORYSTATUSEX>() as u32;
+    // SAFETY: a sized structure.
+    let ok = unsafe { GlobalMemoryStatusEx(&mut m) } != 0;
+    ok.then(|| m.ullTotalPhys >> 30).filter(|&gb| gb > 0)
+}
+
 /// Optional card mirrors only. Adapted from dazacode's VODKA #919
 /// (LarpCity #1162, Kelvaroq 0091/0099). Opt in with a positive MiB
 /// count. A system-only mirror can itself need a CPU snapshot on writes.
 fn host_ram_floor_mb(value: Option<&str>) -> u64 {
     value.and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0).min(1 << 26)
+}
+
+/// Automatic RAM floor (in MiB) on low-to-mid RAM systems when
+/// `LARP_HOST_RAM_FLOOR_MB` is unset or `auto`: prevents optional GPU
+/// card-mirror allocations from exhausting Windows commit space on 8–16 GB PCs.
+fn auto_host_ram_floor_mb(ram_gib: Option<u64>) -> u64 {
+    match ram_gib {
+        Some(gb) if gb <= 10 => 768,
+        Some(gb) if gb <= 16 => 512,
+        _ => 0,
+    }
+}
+
+fn resolve_host_ram_floor_mb(value: Option<&str>, ram_gib: Option<u64>) -> u64 {
+    match value.map(str::trim) {
+        None | Some("") => auto_host_ram_floor_mb(ram_gib),
+        Some(v) if v.eq_ignore_ascii_case("auto") => auto_host_ram_floor_mb(ram_gib),
+        Some(v) => host_ram_floor_mb(Some(v)),
+    }
 }
 
 static SHADOW_RAM_LOW: AtomicBool = AtomicBool::new(false);
@@ -664,7 +694,19 @@ static SHADOW_RAM_LOW: AtomicBool = AtomicBool::new(false);
 /// so the gate can reopen. A failed query leaves placement unrestricted.
 pub(crate) fn sample_shadow_ram(have_windows: bool) -> Option<u64> {
     static FLOOR: OnceLock<u64> = OnceLock::new();
-    let floor = *FLOOR.get_or_init(|| host_ram_floor_mb(std::env::var("LARP_HOST_RAM_FLOOR_MB").ok().as_deref()));
+    let floor = *FLOOR.get_or_init(|| {
+        let env_val = std::env::var("LARP_HOST_RAM_FLOOR_MB").ok();
+        let ram_gib = total_physical_ram_gib();
+        let floor = resolve_host_ram_floor_mb(env_val.as_deref(), ram_gib);
+        if env_val.is_none() && floor > 0 {
+            tracing::info!(
+                floor_mb = floor,
+                ram_gib = ?ram_gib,
+                "shadow card copies: automatic Low-RAM floor enabled (Leader Iraq)"
+            );
+        }
+        floor
+    });
     update_shadow_ram(&SHADOW_RAM_LOW, floor, have_windows, available_physical_ram)
 }
 
@@ -702,6 +744,17 @@ mod host_ram_tests {
         }
         assert_eq!(host_ram_floor_mb(Some(" 768 ")), 768);
         assert_eq!(host_ram_floor_mb(Some("999999999")), 1 << 26);
+    }
+
+    #[test]
+    fn auto_floor_protects_low_ram_hosts_and_honors_explicit_disable() {
+        assert_eq!(resolve_host_ram_floor_mb(None, Some(7)), 768);
+        assert_eq!(resolve_host_ram_floor_mb(None, Some(15)), 512);
+        assert_eq!(resolve_host_ram_floor_mb(Some("auto"), Some(16)), 512);
+        assert_eq!(resolve_host_ram_floor_mb(None, Some(31)), 0);
+        assert_eq!(resolve_host_ram_floor_mb(None, None), 0);
+        assert_eq!(resolve_host_ram_floor_mb(Some("0"), Some(7)), 0);
+        assert_eq!(resolve_host_ram_floor_mb(Some("1024"), Some(31)), 1024);
     }
 
     #[test]

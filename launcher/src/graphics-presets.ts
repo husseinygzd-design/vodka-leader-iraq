@@ -122,4 +122,40 @@ function applyBestPreset(): void {
   views.refreshSettingsViewPreservingFocus()
 }
 
-export { applyBestPreset, applyGraphicsPreset, graphicsPresets, matchesPreset, presetOverrides, upscalingPresetLabel }
+function applyLeaderIraqPreset(): void {
+  if (state.hardwarePending) return
+  const nvidia = isNvidiaGpu()
+  const provider = nvidia ? 'dlss' : 'fsr'
+  const vramGb = state.hardware?.vramBytes ? state.hardware.vramBytes / (1024 ** 3) : 8
+  const textureDetail = vramGb < 5 ? '2 levels down' : vramGb < 7 ? '1 level down' : 'default'
+  const settings: Values = {
+    upscaler: provider,
+    upscaler_mode: 'quality',
+    frame_generator: provider,
+    frame_generation: 'off',
+    texture_detail: textureDetail,
+    draw_scale: '80%',
+    crowd_density: '65%',
+    traffic_density: '65%',
+    motion_blur: 'off',
+    depth_of_field: 'off',
+    vignette: 'off',
+    aim_vignette: 'off',
+    heat_haze: 'off',
+  }
+  for (const [key] of presetOverrides()) delete settings[key]
+  if (nvidia) settings.reflex = 'on'
+  applyPreset({
+    launch: {
+      console: 'series-s',
+      lowRamMode: true,
+      scopedBarriers: true,
+      asyncCompute: true,
+      lazyPipelines: false,
+    },
+    settings,
+  }, t('Leader Iraq Max-FPS & Low-RAM'))
+  views.refreshSettingsViewPreservingFocus()
+}
+
+export { applyBestPreset, applyGraphicsPreset, applyLeaderIraqPreset, graphicsPresets, matchesPreset, presetOverrides, upscalingPresetLabel }

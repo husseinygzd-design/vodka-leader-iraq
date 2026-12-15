@@ -77,6 +77,11 @@ fn budget_mb(ram: Option<u64>) -> usize {
     }
 }
 
+fn budget_mb_for(ram: Option<u64>, low_ram: bool) -> usize {
+    let base = budget_mb(ram);
+    if low_ram { base.min(64) } else { base }
+}
+
 fn budget() -> usize {
     #[cfg(test)]
     if let Some(limit) = tests::LIMIT.get() {
@@ -84,12 +89,13 @@ fn budget() -> usize {
     }
     static BYTES: OnceLock<usize> = OnceLock::new();
     *BYTES.get_or_init(|| {
+        let low_ram = std::env::var_os("VODKA_LOW_RAM").is_some_and(|v| v == "1");
         let mb = std::env::var("LARP_INFLATE_CACHE_MB")
             .ok()
             .and_then(|s| s.parse::<usize>().ok())
-            .unwrap_or_else(|| budget_mb(super::total_ram_gib()))
+            .unwrap_or_else(|| budget_mb_for(super::total_ram_gib(), low_ram))
             .min(2048);
-        tracing::info!(mb, "dstorage: decoded zlib working set");
+        tracing::info!(mb, low_ram, "dstorage: decoded zlib working set");
         mb * MIB / SHARDS
     })
 }

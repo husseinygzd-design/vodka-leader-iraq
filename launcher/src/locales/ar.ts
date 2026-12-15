@@ -1345,5 +1345,17 @@ export default {
   "You're up to date": "لديك أحدث إصدار",
   "Your settings, saves and shader cache are kept.": "سيُحتفظ بإعداداتك وملفات الحفظ وذاكرة التخزين المؤقت للمظللات.",
   "{0} {1} + {0} FG 2×": "{0} {1} + توليد الإطارات بتقنية {0} 2×",
-  "{0} · {1} video memory": "{0} · ذاكرة الفيديو: {1}"
+  "{0} · {1} video memory": "{0} · ذاكرة الفيديو: {1}",
+  "Leader Iraq": "ليدر عراق",
+  "VODKA Leader Iraq": "فودكا ليدر عراق",
+  "VODKA Leader Iraq on GitHub": "فودكا ليدر عراق على GitHub",
+  "GitHub repository": "مستودع GitHub",
+  "Low-RAM & Stability Guard": "حماية الرام المنخفض والثبات",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "يقلل قفزات استهلاك الذاكرة وينظف التخزين المؤقت الخامل ويحد من خيوط المعالجة على أجهزة 8–16 غيغابايت رام.",
+  "Scoped Barriers & Batched Detile": "حواجز محددة وتفكيك تجميعي للمضلعات",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "يقلل توقفات خط معالجة الرسومات الكاملة ويجمع معالجة الخامات لرفع معدل الإطارات.",
+  "Leader Iraq Max-FPS & Low-RAM": "وضع ليدر عراق: أعلى فريمات وأقل رام",
+  "Leader Iraq Optimizer": "محسّن ليدر عراق",
+  "Apply Leader Iraq Preset": "تفعيل إعداد ليدر عراق",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "يرفع معدل الإطارات الأصلي ويمنع انهيارات نفاد الذاكرة على أجهزة 8–16 غيغابايت رام وبطاقات 4–8 غيغابايت VRAM."
 } satisfies Record<string, string>

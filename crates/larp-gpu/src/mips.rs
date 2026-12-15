@@ -2314,7 +2314,7 @@ impl Store {
             self.trim_to_limit(frame);
             return;
         };
-        self.limit = kept_limit(f.target(), kept_cap());
+        self.limit = kept_limit_with_mode(f.target(), kept_cap(), low_ram_mips_cap());
         self.trim_to_limit(frame);
         let going: u64 = self.going.iter().map(|g| g.2).sum();
         let asked = f.used.saturating_add(f.reserve()).saturating_sub(f.target());
@@ -2382,6 +2382,19 @@ impl Store {
 /// An explicit launch limit takes precedence over the target-based ceiling.
 fn kept_limit(target: u64, cap: Option<u64>) -> u64 {
     cap.unwrap_or_else(|| (target / 24).clamp(128 << 20, 512 << 20))
+}
+
+fn kept_limit_with_mode(target: u64, cap: Option<u64>, low_ram: bool) -> u64 {
+    if cap.is_some() || !low_ram {
+        kept_limit(target, cap)
+    } else {
+        (target / 48).clamp(64 << 20, 128 << 20)
+    }
+}
+
+fn low_ram_mips_cap() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VODKA_LOW_RAM").is_some_and(|v| v == "1"))
 }
 
 /// `LARP_KEPT_MIPS_MB=<n>`: an optional override of [`kept_limit`], in MiB.
@@ -4127,6 +4140,9 @@ mod kept_limit_tests {
         assert_eq!(kept_limit(u64::MAX, None), 512 << 20);
         assert_eq!(kept_limit(7680 << 20, Some(0)), 0);
         assert_eq!(kept_limit(7680 << 20, Some(1024 << 20)), 1024 << 20);
+        assert_eq!(super::kept_limit_with_mode(7680 << 20, None, true), 128 << 20);
+        assert_eq!(super::kept_limit_with_mode(3072 << 20, None, true), 64 << 20);
+        assert_eq!(super::kept_limit_with_mode(7680 << 20, Some(256 << 20), true), 256 << 20);
     }
 }
 

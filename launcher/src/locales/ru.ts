@@ -1598,5 +1598,17 @@ export default {
   "You're up to date": "У вас последняя версия",
   "Your settings, saves and shader cache are kept.": "Настройки, сохранения и кэш шейдеров останутся на месте.",
   "{0} {1} + {0} FG 2×": "{0} «{1}» + генерация кадров {0} 2×",
-  "{0} · {1} video memory": "{0} · видеопамять: {1}"
+  "{0} · {1} video memory": "{0} · видеопамять: {1}",
+  "Leader Iraq": "Leader Iraq",
+  "VODKA Leader Iraq": "VODKA Leader Iraq",
+  "VODKA Leader Iraq on GitHub": "VODKA Leader Iraq на GitHub",
+  "GitHub repository": "Репозиторий GitHub",
+  "Low-RAM & Stability Guard": "Защита малого ОЗУ и стабильность",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "Снижает скачки памяти, очищает неактивные кэши и ограничивает потоки компиляции на ПК с 8–16 ГБ ОЗУ.",
+  "Scoped Barriers & Batched Detile": "Точечные барьеры и пакетный детaйлинг",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "Уменьшает полные простои конвейера GPU и группирует обработку текстур для роста FPS.",
+  "Leader Iraq Max-FPS & Low-RAM": "Leader Iraq Макс-FPS и Мало ОЗУ",
+  "Leader Iraq Optimizer": "Оптимизатор Leader Iraq",
+  "Apply Leader Iraq Preset": "Применить профиль Leader Iraq",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "Максимизирует нативный FPS и предотвращает вылеты из-за нехватки памяти на ПК с 8–16 ГБ ОЗУ и 4–8 ГБ видеопамяти."
 } satisfies Record<string, string>

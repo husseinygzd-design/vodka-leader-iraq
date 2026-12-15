@@ -1558,5 +1558,17 @@ export default {
   "You're up to date": "최신 버전입니다",
   "Your settings, saves and shader cache are kept.": "설정, 저장 데이터, 셰이더 캐시는 유지됩니다.",
   "{0} {1} + {0} FG 2×": "{0} {1} + {0} 2× 프레임 생성",
-  "{0} · {1} video memory": "{0} · 비디오 메모리 {1}"
+  "{0} · {1} video memory": "{0} · 비디오 메모리 {1}",
+  "Leader Iraq": "Leader Iraq",
+  "VODKA Leader Iraq": "VODKA Leader Iraq",
+  "VODKA Leader Iraq on GitHub": "GitHub의 VODKA Leader Iraq",
+  "GitHub repository": "GitHub 저장소",
+  "Low-RAM & Stability Guard": "저사양 RAM 및 안정성 보호",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "8–16GB RAM PC에서 메모리 급증을 줄이고 유휴 캐시를 정리하며 파이프라인 스레드를 제한합니다.",
+  "Scoped Barriers & Batched Detile": "범위 지정 배리어 및 일괄 디타일링",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "전체 GPU 파이프라인 중단을 줄이고 텍스처 디타일링을 일괄 처리하여 FPS를 높입니다.",
+  "Leader Iraq Max-FPS & Low-RAM": "Leader Iraq 최대 FPS 및 저 RAM",
+  "Leader Iraq Optimizer": "Leader Iraq 최적화 도구",
+  "Apply Leader Iraq Preset": "Leader Iraq 프리셋 적용",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "8–16GB RAM 및 4–8GB VRAM GPU 환경에서 기본 FPS를 극대화하고 메모리 부족 충돌을 방지합니다."
 } satisfies Record<string, string>

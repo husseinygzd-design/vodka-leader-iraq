@@ -1542,5 +1542,17 @@ export default {
   "You're up to date": "已是最新版本",
   "Your settings, saves and shader cache are kept.": "设置、存档和着色器缓存都会保留。",
   "{0} {1} + {0} FG 2×": "{0} {1}模式 + {0} 2× 帧生成",
-  "{0} · {1} video memory": "{0} · {1} 显存"
+  "{0} · {1} video memory": "{0} · {1} 显存",
+  "Leader Iraq": "Leader Iraq",
+  "VODKA Leader Iraq": "VODKA Leader Iraq",
+  "VODKA Leader Iraq on GitHub": "GitHub 上的 VODKA Leader Iraq",
+  "GitHub repository": "GitHub 仓库",
+  "Low-RAM & Stability Guard": "低内存与稳定性保护",
+  "Reduces memory spikes, trims idle caches, and caps pipeline workers on 8–16 GB RAM PCs.": "在 8–16 GB 内存电脑上减少内存峰值、清理空闲缓存并限制管线编译线程数。",
+  "Scoped Barriers & Batched Detile": "精细屏障与批量纹理去平铺",
+  "Reduces full-GPU pipeline stalls and batches texture detiling for higher FPS.": "减少全局 GPU 管线停顿并批量处理纹理去平铺以提升帧率。",
+  "Leader Iraq Max-FPS & Low-RAM": "Leader Iraq 极限帧率与低内存",
+  "Leader Iraq Optimizer": "Leader Iraq 优化器",
+  "Apply Leader Iraq Preset": "应用 Leader Iraq 预设",
+  "Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.": "在 8–16 GB 内存与 4–8 GB 显存显卡上最大化原生帧率并防止内存溢出崩溃。"
 } satisfies Record<string, string>

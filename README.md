@@ -1,8 +1,19 @@
-# VODKA
+# VODKA Leader Iraq (فودكا ليدر عراق)
 
-**[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**
+**VODKA Leader Iraq** is a stability- and Low-RAM-focused fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) (`v0.7.3`) maintained by **Leader Iraq** (`husseinygzd-design`). It runs the Xbox Series title natively on Windows x64 while targeting minimal system RAM/VRAM usage, fewer out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM systems, and maximum native frame rates.
 
-VODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.
+### What VODKA Leader Iraq adds over upstream `v0.7.3`
+- **Automatic Low-RAM Shadow/Mirror Guard (`host.rs`):** Enables an adaptive physical RAM floor (`768 MiB` on <=10 GiB RAM hosts, `512 MiB` on 11–16 GiB RAM hosts) when `LARP_HOST_RAM_FLOOR_MB` is unset, preventing optional GPU mirror buffers from exhausting Windows commit space (`os error 1455`) while honoring explicit overrides (`LARP_HOST_RAM_FLOOR_MB=0`).
+- **Tighter 8–12 GB RAM Worker Caps (`pipeline/make.rs`, `dstorage.rs`):** Caps concurrent shader pipeline and DirectStorage worker pools to `2` on <=9 GiB RAM and `3` on <=13 GiB RAM, cutting peak shader-compiler working-set spikes in half on 8 GB PCs.
+- **Leader Iraq Low-RAM Mode (`VODKA_LOW_RAM=1`):** Enabled by default in the launcher (`lowRamMode`), triggering earlier upload/arena heap trimming (`3 GiB` / `4 GiB` headroom in `heaps.rs`), capping the DirectStorage zlib working set (`<= 64 MiB` in `inflate_cache.rs`), and tightening kept mip cache ceilings on low-VRAM GPUs (`64–128 MiB` in `mips.rs`).
+- **Scoped Barriers & Batched GPU Detiling Enabled by Default (`scopedBarriers`):** Enables `VODKA_SCOPED_BARRIERS=1` and `VODKA_BATCH_DETILE=1` from the launcher to reduce unnecessary full-pipeline stalls and dispatch overhead.
+- **One-Click "Leader Iraq Max-FPS & Low-RAM" Launcher Optimizer + Full Arabic/English Branding:** Configures `Series S` profile, VRAM-aware texture detail, native-FPS upscaling, and strips heavy post-processing (`motion_blur`, `depth_of_field`, `vignette`, `aim_vignette`, `heat_haze`) in one click, with full Arabic (`فودكا ليدر عراق`) and 11 other localizations.
+
+---
+
+**[💬 Upstream VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[📦 VODKA Leader Iraq Releases](https://github.com/husseinygzd-design/vodka-leader-iraq/releases)**
+
+VODKA (originally by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.
 
 **This repository and its release ZIP contain no original game files, game code, game assets, saves, caches, or proprietary SDK binaries.** Supply your own copy of the Xbox Series title. The project is independent of the game's developer and publisher. The layer uses replacement HLSL written by hand or adapted from the layer's own shader translation output. See `shaders/replace/README.md` in the source tree.
 

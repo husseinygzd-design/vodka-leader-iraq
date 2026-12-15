@@ -264,11 +264,22 @@ pub(crate) fn low_ram() -> bool {
     LOW_RAM.load(Ordering::Relaxed)
 }
 
+fn low_ram_mode_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("VODKA_LOW_RAM").is_some_and(|v| v == "1"))
+}
+
 // Adapted from JamesCicada's #1675. The arena and upload reserve share
 // one sample and stay lean until both commit and physical RAM recover.
+#[cfg(test)]
 fn ram_pressure(previous: bool, headroom: Option<(u64, u64)>) -> bool {
+    ram_pressure_with_mode(previous, headroom, false)
+}
+
+fn ram_pressure_with_mode(previous: bool, headroom: Option<(u64, u64)>, low_ram_mode: bool) -> bool {
     let Some((commit, physical)) = headroom else { return previous };
-    commit.min(physical) < if previous { 3 << 30 } else { 2 << 30 }
+    let (trigger_gb, recover_gb) = if low_ram_mode { (3, 4) } else { (2, 3) };
+    commit.min(physical) < if previous { recover_gb << 30 } else { trigger_gb << 30 }
 }
 
 fn upload_spares(ram: bool, headroom: Option<(u64, u64)>, video: Option<[u64; 4]>, previous: usize) -> usize {
@@ -345,7 +356,7 @@ fn trim_upload(empty: usize, since: Option<u64>, now: u64, limit: usize, newest:
 /// Freeing a heap can enter the driver, so release after unlocking the table.
 pub(crate) fn second() {
     let headroom = crate::pipeline::avail_memory_headroom();
-    let ram = ram_pressure(low_ram(), headroom);
+    let ram = ram_pressure_with_mode(low_ram(), headroom, low_ram_mode_enabled());
     LOW_RAM.store(ram, Ordering::Relaxed);
     if ram {
         crate::pager::reclaim_kept();
@@ -863,6 +874,11 @@ mod tests {
         assert!(!ram_pressure(false, Some((2 * gib, 2 * gib))));
         assert!(ram_pressure(true, Some((3 * gib, 3 * gib - 1))));
         assert!(!ram_pressure(true, Some((3 * gib, 3 * gib))));
+        // Low-RAM mode triggers earlier (3 GiB) and holds until 4 GiB recovers.
+        assert!(ram_pressure_with_mode(false, Some((3 * gib - 1, 8 * gib)), true));
+        assert!(!ram_pressure_with_mode(false, Some((3 * gib, 3 * gib)), true));
+        assert!(ram_pressure_with_mode(true, Some((4 * gib, 4 * gib - 1)), true));
+        assert!(!ram_pressure_with_mode(true, Some((4 * gib, 4 * gib)), true));
         for previous in [true, false] {
             assert_eq!(ram_pressure(previous, None), previous);
         }

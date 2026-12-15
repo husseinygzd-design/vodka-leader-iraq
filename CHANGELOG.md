@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.7.3 - Zero-rebuild RTX 40 tile fix, all-RTX DLSS 5, streaming & CPU pacing, unified Linux launcher
+## 0.7.3 - VODKA Leader Iraq: Low-RAM/VRAM stability, Max-FPS optimizer, and upstream v0.7.3 base
+
+### Leader Iraq Edition (`husseinygzd-design/vodka-leader-iraq`)
+- **Automatic Low-RAM shadow guard (`crates/larp-gpu/src/host.rs`):** Auto-enables a `768 MiB` physical RAM floor on <=10 GiB RAM PCs and `512 MiB` on <=16 GiB RAM PCs when `LARP_HOST_RAM_FLOOR_MB` is unset (`LARP_HOST_RAM_FLOOR_MB=0` disables it).
+- **Tighter 8–12 GB RAM compile & streaming caps (`pipeline/make.rs`, `dstorage.rs`):** Caps concurrent pipeline/DirectStorage workers to `2` on <=9 GiB RAM and `3` on <=13 GiB RAM to prevent compiler memory spikes and commit crashes.
+- **`VODKA_LOW_RAM=1` mode (`heaps.rs`, `mips.rs`, `inflate_cache.rs`):** Triggers upload/arena reclaim earlier (`3 GiB` / `4 GiB`), caps zlib working-set cache at `<= 64 MiB`, and bounds kept mip VRAM caching (`64–128 MiB`) on smaller cards.
+- **Launcher & Optimizer (`VODKA Leader Iraq` / `فودكا ليدر عراق`):** Rebranded Tauri launcher with `Low-RAM & Stability Guard` and `Scoped Barriers & Batched Detile` (`VODKA_SCOPED_BARRIERS=1`, `VODKA_BATCH_DETILE=1`) enabled by default, one-click **Apply Leader Iraq Preset** on the Play tab, GitHub release/issue integration for `husseinygzd-design/vodka-leader-iraq`, and updated 12-language localizations including Arabic.
+
+### Upstream VODKA 0.7.3 changes included in this base
 
 **Upgrading from v0.7.2?** Keep your existing shader cache — v0.7.3 preserves all v0.7.2 CPU shader translations and cached pipelines with **zero full shader rebuild** (only the two guarded NVIDIA sun-tile compute pipelines compile once in milliseconds and stay cached).
 

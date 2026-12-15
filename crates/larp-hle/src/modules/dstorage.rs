@@ -489,6 +489,8 @@ fn total_ram_gib() -> Option<u64> {
 /// still take precedence.
 fn memory_cap(ram_gib: Option<u64>) -> usize {
     match ram_gib {
+        Some(gb) if gb <= 9 => 2,
+        Some(gb) if gb <= 13 => 3,
         Some(gb) if gb <= 16 => 4,
         Some(gb) if gb <= 24 => 6,
         Some(gb) if gb <= 32 => 12,

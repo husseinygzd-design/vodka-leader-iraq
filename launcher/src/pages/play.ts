@@ -287,6 +287,15 @@ function renderPlay(): string {
           </button>
         </div>
         <div id="quick-graphics-body">${renderQuickGraphicsInner()}</div>
+      </section>
+      <section class="quick-card" aria-label="${tx('Leader Iraq Optimizer')}">
+        <div class="section-head">
+          <h2 class="section-title">${tx('Leader Iraq Max-FPS & Low-RAM')}</h2>
+          <button type="button" class="btn sm primary" data-action="apply-leader-preset"${state.hardwarePending ? ' disabled' : ''}>
+            ${icons.spark}<span>${tx('Apply Leader Iraq Preset')}</span>
+          </button>
+        </div>
+        <p class="quick-hint">${tx('Maximizes native FPS and prevents out-of-memory crashes on 8–16 GB RAM and 4–8 GB VRAM GPUs.')}</p>
       </section>` : ''}
     </div>`
 }

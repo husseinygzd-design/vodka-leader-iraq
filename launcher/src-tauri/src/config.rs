@@ -113,6 +113,8 @@ pub struct LaunchOptions {
     pub dstorage_cache_gb: Option<u64>,
     pub use_mfg_unlocker: bool,
     pub mfg_unlocker: PathBuf,
+    pub low_ram_mode: bool,
+    pub scoped_barriers: bool,
 }
 
 impl Default for LaunchOptions {
@@ -152,6 +154,8 @@ impl Default for LaunchOptions {
             dstorage_cache_gb: None,
             use_mfg_unlocker: true,
             mfg_unlocker: PathBuf::new(),
+            low_ram_mode: true,
+            scoped_barriers: true,
         }
     }
 }

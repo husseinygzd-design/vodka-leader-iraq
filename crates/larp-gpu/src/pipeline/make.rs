@@ -2899,10 +2899,12 @@ pub(crate) fn left_out_on_amd(hash: &str) -> bool {
 }
 
 /// The most pipeline workers a PC's physical memory lets compile concurrently
-/// (~400–600 MB driver working set each; 32 GiB capped at 8 so PCs with
-/// background apps open do not exhaust physical RAM and thrash the pagefile, #239).
+/// (~400–600 MB driver working set each; tighter caps on 8–12 GB hosts keep
+/// shader compilation from thrashing the pagefile, and 32 GiB caps at 8, #239).
 fn memory_cap(ram_gib: Option<u64>) -> usize {
     match ram_gib {
+        Some(gb) if gb <= 9 => 2,
+        Some(gb) if gb <= 13 => 3,
         Some(gb) if gb <= 16 => 4,
         Some(gb) if gb <= 24 => 6,
         Some(gb) if gb <= 32 => 8,
@@ -4328,6 +4330,11 @@ mod tests {
 
     #[test]
     fn worker_counts_scale_with_cpu_and_ram() {
+        // 8 GB and 12 GB PCs stay under tighter worker caps to avoid compiler OOMs.
+        assert_eq!(default_workers_for(12, Some(7)), 2);
+        assert_eq!(hold_workers_for(12, Some(7)), 2);
+        assert_eq!(default_workers_for(12, Some(11)), 3);
+        assert_eq!(hold_workers_for(12, Some(11)), 3);
         // 16 GB PCs cap at 4 workers even on high-core CPUs.
         assert_eq!(default_workers_for(16, Some(15)), 4);
         assert_eq!(hold_workers_for(16, Some(15)), 4);
